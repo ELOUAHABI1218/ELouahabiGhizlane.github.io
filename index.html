@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghizlane El Ouahabi — Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #10101a;
+    --surface: #16162a;
+    --accent: #7c6af7;
+    --accent2: #e85d8a;
+    --gold: #f0c060;
+    --text: #e8e8f0;
+    --muted: #7878a0;
+    --border: rgba(124,106,247,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: .4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,15,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .orb1 { width: 600px; height: 600px; background: rgba(124,106,247,.18); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(232,93,138,.12); bottom: 0; left: 30%; }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 1.05;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,.35);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .75rem 1.8rem;
+    border-radius: 4px;
+    font-size: .82rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .1em;
+    text-decoration: none;
+    transition: all .25s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #9585ff; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--text); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+
+  .avatar-frame {
+    width: 320px; height: 380px;
+    position: relative;
+  }
+
+  .avatar-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    filter: grayscale(30%) contrast(1.05);
+  }
+
+  .avatar-frame::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    opacity: .4;
+  }
+
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    opacity: .15;
+  }
+
+  .hero-stats {
+    position: absolute; bottom: -40px; left: -40px;
+    display: flex; flex-direction: column; gap: .8rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .8rem 1.2rem;
+    display: flex; align-items: center; gap: .8rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 24px; height: 1px;
+    background: var(--accent2);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 3.5rem;
+    line-height: 1.1;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .skill-category:hover {
+    border-color: rgba(124,106,247,.4);
+    transform: translateY(-4px);
+  }
+
+  .cat-icon {
+    font-size: 1.4rem;
+    margin-bottom: .8rem;
+  }
+
+  .cat-title {
+    font-family: 'DM Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+  .tag {
+    background: rgba(124,106,247,.08);
+    border: 1px solid rgba(124,106,247,.2);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    padding: .3rem .75rem;
+    border-radius: 100px;
+    letter-spacing: .05em;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2.2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(124,106,247,.45);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(124,106,247,.12);
+    position: absolute; top: 1.2rem; right: 1.5rem;
+    line-height: 1;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: .8rem;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.4rem;
+  }
+
+  .project-highlight {
+    background: rgba(240,192,96,.07);
+    border-left: 2px solid var(--gold);
+    padding: .6rem .9rem;
+    font-size: .8rem;
+    color: var(--gold);
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 1.4rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem;
+    letter-spacing: .08em;
+    padding: .22rem .6rem;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 4px;
+    color: var(--muted);
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--bg2); }
+
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -2.4rem; top: .45rem;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+  }
+
+  .timeline-year {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .2em;
+    color: var(--accent2);
+    margin-bottom: .3rem;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: .2rem;
+  }
+
+  .timeline-sub {
+    font-size: .85rem;
+    color: var(--muted);
+  }
+
+  /* ── LANGUAGES ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+
+  .lang-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: .4rem;
+  }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .2em;
+    color: var(--accent);
+  }
+
+  .lang-bar {
+    height: 2px;
+    background: rgba(255,255,255,.06);
+    border-radius: 2px;
+    margin-top: .8rem;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 1.2s ease;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact .orb-c {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,106,247,.15), transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .contact-links {
+    display: flex; justify-content: center; gap: 2rem;
+    margin-top: 2.5rem; flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: .6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .8rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: .75rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all .25s;
+    letter-spacing: .08em;
+  }
+  .contact-link:hover {
+    color: var(--text);
+    border-color: var(--accent);
+    background: rgba(124,106,247,.06);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label, h1, .hero-desc, .hero-cta {
+    animation: fadeUp .8s ease both;
+  }
+  .hero-label { animation-delay: .1s; }
+  h1          { animation-delay: .25s; }
+  .hero-desc  { animation-delay: .4s; }
+  .hero-cta   { animation-delay: .55s; }
+  .hero-visual { animation: fadeUp .9s .3s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 2rem 4rem; }
+    .hero-visual { display: none; }
+    section { padding: 5rem 2rem; }
+    footer { flex-direction: column; gap: .5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">G. El Ouahabi</span>
+  <div class="nav-links">
+    <a href="#skills">Compétences</a>
+    <a href="#projects">Projets</a>
+    <a href="#education">Formation</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-label">Data Engineering Student · Tanger, Maroc</div>
+    <h1>Ghizlane<br><em>El Ouahabi</em></h1>
+    <p class="hero-desc">
+      Étudiante en 2ème année de génie des données, passionnée par les pipelines Big Data, le machine learning et l'optimisation des systèmes de données. À la recherche d'un stage de 2 mois à partir de juillet.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">Voir mes projets →</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="avatar-frame">
+      <img src="/mnt/user-data/uploads/EL-OUAHABI-GHIZLANE-CV-Resume.pdf" alt="Ghizlane El Ouahabi" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#16162a,#1e1e38);border-radius:8px;display:flex;align-items:center;justify-content:center;\'><span style=\'font-family:Playfair Display,serif;font-size:4rem;color:rgba(124,106,247,0.4)\'>G</span></div>'">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div>
+            <div class="stat-num">4</div>
+            <div class="stat-label">Projets réalisés</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-num">10s</div>
+            <div class="stat-label">vs 4h de traitement</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2>Compétences<br>techniques</h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="cat-icon">⚙️</div>
+      <div class="cat-title">Programmation</div>
+      <div class="tag-list">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">C</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-icon">🗄️</div>
+      <div class="cat-title">Bases de données</div>
+      <div class="tag-list">
+        <span class="tag">MySQL</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Cassandra</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-icon">📊</div>
+      <div class="cat-title">Data Science & ML</div>
+      <div class="tag-list">
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">EDA</span>
+        <span class="tag">Feature Eng.</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-icon">🔥</div>
+      <div class="cat-title">Big Data</div>
+      <div class="tag-list">
+        <span class="tag">Spark</span>
+        <span class="tag">HDFS</span>
+        <span class="tag">Trino</span>
+        <span class="tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-icon">📈</div>
+      <div class="cat-title">Visualisation & BI</div>
+      <div class="tag-list">
+        <span class="tag">Power BI</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="cat-icon">🌐</div>
+      <div class="cat-title">Développement Web</div>
+      <div class="tag-list">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">PHP</span>
+        <span class="tag">Tkinter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Réalisations</div>
+  <h2>Projets<br>sélectionnés</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3 class="project-title">Pipeline Big Data — Approvisionnement automatisé</h3>
+      <p class="project-desc">Développement d'un pipeline Big Data pour automatiser la gestion des stocks d'un réseau de distribution. Analyse quotidienne des commandes multi-sites et calcul intelligent des besoins en réapprovisionnement.</p>
+      <div class="project-highlight">⚡ Temps de traitement : 4h → 10 secondes</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">HDFS</span>
+        <span class="stack-tag">Trino</span>
+        <span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">ETL</span>
+        <span class="stack-tag">JSON/CSV</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <h3 class="project-title">Prédiction de churn client</h3>
+      <p class="project-desc">Modèle ML pour prédire l'attrition client. Nettoyage des données, EDA, feature engineering, sélection de modèle et tuning des hyperparamètres avec comparaison des algorithmes.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Scikit-learn</span>
+        <span class="stack-tag">EDA</span>
+        <span class="stack-tag">Hyperparameter Tuning</span>
+        <span class="stack-tag">Pandas</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <h3 class="project-title">Gestion médicale & statistiques</h3>
+      <p class="project-desc">Application de gestion de maladies et de statistiques médicales. Interface graphique bureau et pages web dynamiques permettant aux patients d'accéder à leurs dossiers et de prendre rendez-vous.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Pandas</span>
+        <span class="stack-tag">Tkinter</span>
+        <span class="stack-tag">MySQL</span>
+        <span class="stack-tag">PHP</span>
+        <span class="stack-tag">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <h3 class="project-title">Système de gestion des congés</h3>
+      <p class="project-desc">Application de gestion des congés développée en C, renforçant les compétences en programmation avancée et en gestion de bases de données.</p>
+      <div class="project-stack">
+        <span class="stack-tag">C</span>
+        <span class="stack-tag">Bases de données</span>
+        <span class="stack-tag">Programmation système</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Parcours</div>
+  <h2>Formation</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-year">2022 — Présent</div>
+      <div class="timeline-title">Cycle Ingénieur — Génie des Données</div>
+      <div class="timeline-sub">ENSA Al-Hoceima · Maroc</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-year">2022</div>
+      <div class="timeline-title">Baccalauréat Sciences Physiques et Chimiques</div>
+      <div class="timeline-sub">Mention obtenue · Bac-PC</div>
+    </div>
+  </div>
+
+  <br><br>
+  <div class="section-label" style="margin-top:2rem">Langues</div>
+  <div class="lang-grid" style="margin-top:1.5rem">
+    <div class="lang-card">
+      <div class="lang-name">Arabe</div>
+      <div class="lang-level">Langue maternelle</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Français</div>
+      <div class="lang-level">B2 — Avancé</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Anglais</div>
+      <div class="lang-level">B2 — Avancé</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:75%"></div></div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Espagnol</div>
+      <div class="lang-level">A1 — Débutant</div>
+      <div class="lang-bar"><div class="lang-fill" style="width:20%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="orb-c"></div>
+  <div class="section-label" style="justify-content:center">Disponibilité</div>
+  <h2 style="text-align:center">Ouverte à un<br>stage dès Juillet</h2>
+  <p style="color:var(--muted);max-width:480px;margin:0 auto;text-align:center;font-size:.95rem">
+    Étudiante proactive et motivée, je recherche un stage de 2 mois pour appliquer mes compétences en data engineering et contribuer à des projets innovants.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:ghizlane.elouahabi@etu.uae.ac.ma" class="contact-link">
+      ✉ ghizlane.elouahabi@etu.uae.ac.ma
+    </a>
+    <a href="tel:+212680809873" class="contact-link">
+      📞 +212 680 809 873
+    </a>
+    <a href="https://linkedin.com/in/el-ouahabi-ghizlane-2a21a4332" target="_blank" class="contact-link">
+      in LinkedIn
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Ghizlane El Ouahabi</span>
+  <span>Data Engineering Student · ENSA Al-Hoceima</span>
+</footer>
+
+</body>
+</html>
