@@ -507,6 +507,7 @@
     letter-spacing: .1em;
   }
 
+
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(30px); }
@@ -530,6 +531,24 @@
     section { padding: 5rem 2rem; }
     footer { flex-direction: column; gap: .5rem; text-align: center; }
   }
+  .project-links {
+  margin-top: 15px;
+}
+
+.project-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #0f172a;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.project-btn:hover {
+  background: #2563eb;
+}
 </style>
 </head>
 <body>
@@ -561,20 +580,8 @@
 
   <div class="hero-visual">
     <div class="avatar-frame">
-      <img src="/mnt/user-data/uploads/EL-OUAHABI-GHIZLANE-CV-Resume.pdf" alt="Ghizlane El Ouahabi" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#16162a,#1e1e38);border-radius:8px;display:flex;align-items:center;justify-content:center;\'><span style=\'font-family:Playfair Display,serif;font-size:4rem;color:rgba(124,106,247,0.4)\'>G</span></div>'">
-      <div class="hero-stats">
-        <div class="stat-card">
-          <div>
-            <div class="stat-num">4</div>
-            <div class="stat-label">Projets réalisés</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div>
-            <div class="stat-num">10s</div>
-            <div class="stat-label">vs 4h de traitement</div>
-          </div>
-        </div>
+      <img src="C:\Users\user\OneDrive\Desktop\portfoloi\myPicture.jpeg" alt="Ghizlane El Ouahabi" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:linear-gradient(135deg,#16162a,#1e1e38);border-radius:8px;display:flex;align-items:center;justify-content:center;\'><span style=\'font-family:Playfair Display,serif;font-size:4rem;color:rgba(124,106,247,0.4)\'>G</span></div>'">
+      
       </div>
     </div>
   </div>
@@ -585,7 +592,7 @@
 
 <!-- SKILLS -->
 <section id="skills">
-  <div class="section-label">Expertise</div>
+
   <h2>Compétences<br>techniques</h2>
   <div class="skills-grid">
     <div class="skill-category">
@@ -624,7 +631,8 @@
       <div class="cat-icon">🔥</div>
       <div class="cat-title">Big Data</div>
       <div class="tag-list">
-        <span class="tag">Spark</span>
+        <span class="tag">ApacheSpark</span>
+        <span class="tag">Apache Kafka</span>
         <span class="tag">HDFS</span>
         <span class="tag">Trino</span>
         <span class="tag">Linux</span>
@@ -672,6 +680,11 @@
         <span class="stack-tag">ETL</span>
         <span class="stack-tag">JSON/CSV</span>
       </div>
+      <div class="project-links">
+    <a href="https://github.com/TON-USERNAME/job-recommendation-project" target="_blank" class="project-btn">
+      🔗 Voir sur GitHub
+    </a>
+  </div>
     </div>
 
     <div class="project-card">
@@ -685,8 +698,38 @@
         <span class="stack-tag">Hyperparameter Tuning</span>
         <span class="stack-tag">Pandas</span>
       </div>
+      <div class="project-links">
+    <a href="https://github.com/TON-USERNAME/job-recommendation-project" target="_blank" class="project-btn">
+      🔗 Voir sur GitHub
+    </a>
+  </div>
     </div>
+     <div class="project-card">
+  <div class="project-num">03</div>
+  <h3 class="project-title">Plateforme intelligente de recommandation d’emploi (Data Engineering)</h3>
+  
+  <p class="project-desc">
+    Mise en place d’une plateforme de collecte et d’analyse d’offres d’emploi en temps réel.
+    Utilisation de Kafka pour l’ingestion des données (scraping via Selenium et API), stockage dans MinIO (Data Lake),
+    transformation et stockage dans MySQL (Data Warehouse), avec visualisation via Power BI.
+  </p>
 
+  <div class="project-stack">
+    <span class="stack-tag">Python</span>
+    <span class="stack-tag">Kafka</span>
+    <span class="stack-tag">Selenium</span>
+    <span class="stack-tag">API</span>
+    <span class="stack-tag">MinIO</span>
+    <span class="stack-tag">MySQL</span>
+    <span class="stack-tag">Power BI</span>
+  </div>
+
+  <div class="project-links">
+    <a href="https://github.com/TON-USERNAME/job-recommendation-project" target="_blank" class="project-btn">
+      🔗 Voir sur GitHub
+    </a>
+  </div>
+</div>
     <div class="project-card">
       <div class="project-num">03</div>
       <h3 class="project-title">Gestion médicale & statistiques</h3>
@@ -699,6 +742,11 @@
         <span class="stack-tag">PHP</span>
         <span class="stack-tag">HTML/CSS</span>
       </div>
+      <div class="project-links">
+    <a href="https://github.com/TON-USERNAME/job-recommendation-project" target="_blank" class="project-btn">
+      🔗 Voir sur GitHub
+    </a>
+  </div>
     </div>
 
     <div class="project-card">
@@ -710,6 +758,11 @@
         <span class="stack-tag">Bases de données</span>
         <span class="stack-tag">Programmation système</span>
       </div>
+      <div class="project-links">
+    <a href="https://github.com/TON-USERNAME/job-recommendation-project" target="_blank" class="project-btn">
+      🔗 Voir sur GitHub
+    </a>
+  </div>
     </div>
 
   </div>
